@@ -16,11 +16,16 @@ Code to set volume and source using library.
 
 .. code-block:: python
 
+    import asyncio
+
+    from arcam.fmj.client import Client, ClientContext
+    from arcam.fmj.codecs import SourceCodes
+    from arcam.fmj.state import State
 
     async def run():
 
         host = '192.168.0.2'
-        port = '50000'
+        port = 50000
         zone = 1
 
         volume = 50
@@ -29,12 +34,13 @@ Code to set volume and source using library.
         client = Client(host, port)
         async with ClientContext(client):
             state = State(client, zone)
+            await state.start()
 
             await state.set_volume(volume)
             await state.set_source(source)
 
     loop = asyncio.get_event_loop()
-    loop.run_until_complete (run())
+    loop.run_until_complete(run())
 
 
 Console
@@ -48,7 +54,7 @@ Code to set volume and source using console over network.
 .. code-block:: bash
 
 
-    arcam-fmj state --host 192.168.0.2 --port 50000 --source 5 --volume 50
+    arcam-fmj state --host 192.168.0.2 --port 50000 --source PVR --volume 50
 
 
 Code to set volume and source using console over serial.
@@ -56,7 +62,7 @@ Code to set volume and source using console over serial.
 .. code-block:: bash
 
 
-    arcam-fmj state --serial /dev/ttyUSB0 --port 50000 --source 5 --volume 50
+    arcam-fmj state --serial /dev/ttyUSB0 --port 50000 --source PVR --volume 50
 
 
 Protocol Specifications
